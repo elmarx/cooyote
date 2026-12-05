@@ -33,6 +33,17 @@
             src = pkgs.lib.cleanSource ./.;
             cargoLock.lockFile = ./Cargo.lock;
 
+            # aws-lc-sys discovers the system aws-lc via pkg-config
+            nativeBuildInputs = [
+              pkgs.pkg-config
+            ];
+
+            buildInputs = [
+              pkgs.aws-lc
+            ];
+
+            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+
             meta = {
               description = "Read USB CO2 monitors and publish to Prometheus and MQTT";
               homepage = "https://github.com/elmarx/cooyote";
