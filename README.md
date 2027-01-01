@@ -102,6 +102,10 @@ a quoted runtime path to keep it out of the Nix store.
 See [example-nixos-config.nix](example-nixos-config.nix) for a complete flake
 structure.
 
+### Fedora IoT
+
+Another low-maintenance option is to use the cooyote OCI image and run it on [Fedora IoT](./examples/fedora-iot/README.md).
+
 ## Implementation
 
 Newer AIRCO2NTROL devices transmit unencrypted data (reverse engineered [here](https://hackaday.io/project/5301-reverse-engineering-a-low-cost-usb-co-monitor)), enabling straightforward decoding. Uses [hidapi-rs](https://github.com/ruabmbua/hidapi-rs) with [basic-udev](https://github.com/xobs/basic-udev) for USB HID access without native library dependencies.
