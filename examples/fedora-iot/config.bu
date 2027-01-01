@@ -1,0 +1,36 @@
+variant: fcos
+version: 1.5.0
+# Butane config for Fedora IoT; pass it to arm-image-installer via --ignition (see README.md).
+# Replace the SSH key below before building.
+passwd:
+  groups:
+    # owns /dev/cooyote (see etc/60-cooyote.rules); fixed gid, since the
+    # container only knows it numerically (GroupAdd= in quadlet/cooyote.container)
+    - name: cooyote-device
+      gid: 59000
+  users:
+    - name: core
+      groups: [wheel]
+      ssh_authorized_keys:
+        - ssh-ed25519 AAAA... replace-me
+storage:
+  files:
+    - path: /etc/containers/systemd/cooyote.container
+      mode: 0644
+      contents:
+        local: quadlet/cooyote.container
+    - path: /etc/cooyote/config.toml
+      mode: 0644
+      contents:
+        local: etc/config.toml
+    - path: /etc/udev/rules.d/60-cooyote.rules
+      mode: 0644
+      contents:
+        local: etc/60-cooyote.rules
+    - path: /etc/hostname
+      contents:
+        inline: cooyote
+  links:
+    - path: /etc/systemd/system/multi-user.target.wants/podman-auto-update.timer
+      target: /usr/lib/systemd/system/podman-auto-update.timer
+      overwrite: true

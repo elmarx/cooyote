@@ -1,0 +1,32 @@
+[Unit]
+Description=Cooyote USB CO2 Monitor Exporter
+# Started by udev (SYSTEMD_WANTS) on plug-in, stopped on removal.
+BindsTo=dev-cooyote.device
+After=dev-cooyote.device network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/elmarx/cooyote:latest
+AutoUpdate=registry
+PublishPort=8080:8080
+# udev rule creates /dev/cooyote for the AIRCO2NTROL hidraw device
+AddDevice=/dev/cooyote:/dev/hidraw0
+# the device node is root:cooyote-device 0660; gid must match passwd.groups in config.bu
+GroupAdd=59000
+# hidapi enumerates devices through udev data
+Volume=/run/udev:/run/udev:ro
+Volume=/etc/cooyote:/etc/cooyote:ro,Z
+Environment=COOYOTE_CONFIG=/etc/cooyote/config.toml
+# EnvironmentFile=/etc/cooyote/cooyote.env
+# MQTT password from a podman secret mounted as file (must exist before the service starts)
+# Secret=mqtt_password,type=mount,target=/run/secrets/mqtt_password
+# Environment=MQTT_PASSWORD_FILE=/run/secrets/mqtt_password
+NoNewPrivileges=true
+DropCapability=ALL
+ReadOnly=true
+# hidraw access needs the host-side device node label to be accessible
+SecurityLabelDisable=true
+
+[Service]
+Restart=on-failure
+RestartSec=5

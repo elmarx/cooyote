@@ -1,0 +1,13 @@
+# Mounted into the container and passed via COOYOTE_CONFIG (see
+# quadlet/cooyote.container). See config.toml.example in the repository root
+# for all options.
+
+[http]
+enabled = true
+port = 8080
+
+[mqtt]
+enabled = false
+host = "mqtt.example.com"
+# username = "cooyote"
+# password: use a podman secret and MQTT_PASSWORD_FILE, see README.md

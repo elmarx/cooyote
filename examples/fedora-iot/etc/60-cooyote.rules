@@ -1,0 +1,2 @@
+# GROUP must match the gid passed to the container via GroupAdd= in quadlet/cooyote.container
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="04d9", ATTRS{idProduct}=="a052", GROUP="cooyote-device", MODE="0660", SYMLINK+="cooyote", TAG+="systemd", ENV{SYSTEMD_WANTS}+="cooyote.service"
