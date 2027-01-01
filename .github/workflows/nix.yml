@@ -15,7 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # pinned: v3.25.0 breaks cache-nix-action's DB merge, see nix-community/cache-nix-action#372
       - uses: DeterminateSystems/nix-installer-action@main
+        with:
+          source-tag: v3.24.5
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/*.nix', '**/flake.lock', '**/Cargo.lock') }}
