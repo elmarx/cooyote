@@ -1,10 +1,10 @@
-use crate::config::{default_discovery_expire, MqttConfig};
+use crate::config::{MqttConfig, default_discovery_expire};
 use crate::error::CooyoteError;
 use crate::mqtt::event_handler::MqttEventHandler;
 use crate::zyaura::Measurement;
-use rumqttc::v5::mqttbytes::v5::PublishProperties;
-use rumqttc::v5::mqttbytes::QoS;
 use rumqttc::v5::AsyncClient;
+use rumqttc::v5::mqttbytes::QoS;
+use rumqttc::v5::mqttbytes::v5::PublishProperties;
 use serde_json::json;
 use tokio::sync::watch;
 use tracing::{error, info};

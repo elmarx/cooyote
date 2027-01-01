@@ -2,8 +2,8 @@ use hidapi::{HidDevice, HidError};
 use std::thread;
 use std::time::Duration;
 use tokio::sync::mpsc;
-use tokio_stream::wrappers::ReceiverStream;
 use tokio_stream::Stream;
+use tokio_stream::wrappers::ReceiverStream;
 
 const VENDOR_ID: u16 = 0x04d9;
 const PRODUCT_ID: u16 = 0xa052;
@@ -96,15 +96,17 @@ impl Sensor {
         // bounded to 1: consumers only ever care about the latest reading anyway
         let (tx, rx) = mpsc::channel(1);
 
-        thread::spawn(move || loop {
-            let measurement = self.read();
+        thread::spawn(move || {
+            loop {
+                let measurement = self.read();
 
-            if tx.blocking_send(measurement).is_err() {
-                // receiving end has been dropped, nothing more to do
-                break;
+                if tx.blocking_send(measurement).is_err() {
+                    // receiving end has been dropped, nothing more to do
+                    break;
+                }
+
+                thread::sleep(READ_INTERVAL);
             }
-
-            thread::sleep(READ_INTERVAL);
         });
 
         ReceiverStream::new(rx)

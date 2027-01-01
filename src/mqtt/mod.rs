@@ -9,8 +9,8 @@ use crate::zyaura::Measurement;
 use publisher::MqttPublisher;
 use std::time::Duration;
 use tokio::sync::watch;
-use tokio_stream::wrappers::WatchStream;
 use tokio_stream::StreamExt;
+use tokio_stream::wrappers::WatchStream;
 use tracing::{error, info};
 
 /// Connects to the configured MQTT broker and continuously publishes new sensor
@@ -48,11 +48,11 @@ pub async fn run(config: MqttConfig, rx: watch::Receiver<Measurement>) -> Result
                 }
             }
             _ = discovery_republish.tick() => {
-                if let Err(e) = publisher.publish_discovery().await {
+                match publisher.publish_discovery().await { Err(e) => {
                     error!(error = %e, "periodic re-publish of discovery message failed");
-                } else {
+                } _ => {
                     info!("periodically re-published discovery message");
-                }
+                }}
             }
         }
     }

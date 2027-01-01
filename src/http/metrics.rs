@@ -1,7 +1,7 @@
 use axum::debug_handler;
 use axum::extract::State;
-use axum_extra::headers::ContentType;
 use axum_extra::TypedHeader;
+use axum_extra::headers::ContentType;
 use prometheus::{Encoder, Gauge, Registry, TextEncoder};
 use std::str::FromStr;
 use std::sync::Arc;

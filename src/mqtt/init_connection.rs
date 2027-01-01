@@ -1,6 +1,6 @@
 use crate::config::MqttConfig;
-use rumqttc::v5::mqttbytes::v5::LastWill;
 use rumqttc::v5::mqttbytes::QoS;
+use rumqttc::v5::mqttbytes::v5::LastWill;
 use rumqttc::v5::{AsyncClient, EventLoop, MqttOptions};
 use std::time::Duration;
 
