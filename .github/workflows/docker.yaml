@@ -93,13 +93,22 @@ jobs:
           pattern: digests-*
           merge-multiple: true
 
+      # workflow_run executes in the context of the default branch, so the
+      # ref/sha-based metadata types would be wrong; use the triggering run's values.
+      - name: Compute short SHA
+        run: echo "SHORT_SHA=${HEAD_SHA::7}" >> "$GITHUB_ENV"
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+
       - name: Extract metadata (tags, labels) for Docker
         id: meta
         uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}
           tags: |
-            type=ref,event=branch
+            type=raw,value=${{ github.event.workflow_run.head_branch }}
+            type=raw,value=sha-${{ env.SHORT_SHA }}
+            type=raw,value=latest,enable=${{ github.event.workflow_run.head_branch == 'master' }}
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
