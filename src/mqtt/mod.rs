@@ -24,7 +24,7 @@ pub async fn run(config: MqttConfig, rx: watch::Receiver<Measurement>) -> Result
         .discovery_expire
         .saturating_sub(Duration::from_hours(1));
 
-    let (client, eventloop) = init_connection::init_client(&config).await;
+    let (client, eventloop) = init_connection::init_client(&config);
     let publisher = MqttPublisher::new(&config, client, rx.clone());
 
     eventloop::spawn(eventloop, publisher.clone());

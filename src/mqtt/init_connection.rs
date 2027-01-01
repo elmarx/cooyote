@@ -6,7 +6,7 @@ use std::time::Duration;
 
 /// Sets up the async MQTT client + event loop: configures a last-will-and-testament
 /// (marking the device "offline" on unclean disconnects).
-pub async fn init_client(config: &MqttConfig) -> (AsyncClient, EventLoop) {
+pub fn init_client(config: &MqttConfig) -> (AsyncClient, EventLoop) {
     let mut mqtt_options = MqttOptions::new("cooyote", &config.host, config.port);
     mqtt_options.set_keep_alive(Duration::from_secs(30));
 
