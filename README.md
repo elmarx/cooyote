@@ -1,6 +1,6 @@
 # COOyote
 
-Reads CO₂ ppm and temperature from [TFA Dostman AIRCO2NTROL](https://www.tfa-dostmann.de/produkt/co2-monitor-airco2ntrol-mini-31-5006/) monitors via USB HID and publishes to Prometheus or Home Assistant via MQTT.
+Reads CO₂ ppm and temperature from [TFA Dostmann AIRCO2NTROL](https://www.tfa-dostmann.de/produkt/co2-monitor-airco2ntrol-mini-31-5006/) monitors via USB HID and publishes to Prometheus or Home Assistant via MQTT.
 
 ## Overview
 

@@ -15,7 +15,7 @@ RUN cargo build --release --locked
 FROM gcr.io/distroless/cc-debian13:nonroot
 
 LABEL org.opencontainers.image.title="cooyote" \
-      org.opencontainers.image.description="Prometheus Exporter and MQTT exporter for TFA Dorstman Co2 Sensor" \
+      org.opencontainers.image.description="Prometheus Exporter and MQTT exporter for TFA Dostmann Co2 Sensor" \
       org.opencontainers.image.source="https://github.com/elmarx/cooyote"
 
 WORKDIR /

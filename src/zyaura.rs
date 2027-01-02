@@ -119,7 +119,7 @@ pub enum Item {
     Temperature(f32),
     /// a co2 concentration in parts-per-million (PPM)
     CO2(u16),
-    /// relative humidity (not supported in Dorstman mini)
+    /// relative humidity (not supported in Dostmann mini)
     RelativeHumidity(f32),
     // unknown value, with item code
     Unknown(u8),
@@ -140,7 +140,7 @@ impl TryFrom<[u8; 8]> for Item {
     }
 }
 
-/// Check if data are encrypted. Earlier versions of the TFA Dorstman mini had encryption
+/// Check if data are encrypted. Earlier versions of the TFA Dostmann mini had encryption
 fn is_encrypted(data: [u8; 8]) -> bool {
     // basically check the "End of frame" is the expected value
     data[4] != 0x0d
