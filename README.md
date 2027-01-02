@@ -58,11 +58,35 @@ Build with [Rust](https://www.rust-lang.org/):
 cargo install cooyote --git https://github.com/elmarx/cooyote
 ```
 
-For ARM (e.g., Raspberry Pi), cross-compile using [cross](https://github.com/cross-rs/cross):
+### Raspberry Pi OS / generic systemd Linux
+
+Cross-compile using [cross](https://github.com/cross-rs/cross), picking the target matching your OS:
 
 ```bash
-cross build --target aarch64-unknown-linux-gnu
+# Raspberry Pi 1, Pi Zero, or any 32-bit Raspberry Pi OS (including on the Zero 2)
+cross build --release --target arm-unknown-linux-gnueabihf
+# Raspberry Pi running 64-bit Raspberry Pi OS
+cross build --release --target aarch64-unknown-linux-gnu
 ```
+
+Install the binary, the [systemd unit](examples/raspberry-pi-os/cooyote.service)
+and the [udev rule](examples/raspberry-pi-os/60-cooyote.rules) (it starts the
+service when the device is plugged in):
+
+```bash
+sudo install -m 755 target/<target>/release/cooyote /usr/local/bin/cooyote
+sudo install -m 644 examples/raspberry-pi-os/cooyote.service /etc/systemd/system/
+sudo install -m 644 examples/raspberry-pi-os/60-cooyote.rules /etc/udev/rules.d/
+sudo systemctl daemon-reload
+sudo udevadm control --reload
+sudo udevadm trigger --action=add
+```
+
+Without a config file cooyote serves Prometheus metrics on port 8080. To
+configure it (e.g. for MQTT), create `/etc/cooyote.toml`, which is picked up
+automatically (see [Configuration](#configuration)). The commented examples in
+[`cooyote.service`](examples/raspberry-pi-os/cooyote.service) show how to pass a different path, environment variables or
+an MQTT password via systemd credentials.
 
 ### NixOS
 

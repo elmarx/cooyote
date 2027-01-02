@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 ExecStart=/usr/local/bin/cooyote
-# or pass a config:
+# /etc/cooyote.toml is read automatically; or pass a different config:
 # ExecStart=/usr/local/bin/cooyote --config /etc/cooyote/config.toml
 
 Restart=on-failure
