@@ -1,6 +1,6 @@
 use crate::cli::{Args, Commands};
-use crate::error::CooyoteError;
 use clap::Parser;
+use eros::Context;
 use tracing::info;
 
 mod cli;
@@ -13,7 +13,7 @@ mod mqtt;
 mod zyaura;
 
 #[tokio::main]
-async fn main() -> Result<(), CooyoteError> {
+async fn main() -> eros::Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -27,12 +27,13 @@ async fn main() -> Result<(), CooyoteError> {
     // config file is found.
     let config = config::get_config_path(args.config)
         .map(config::Config::from_file)
-        .transpose()?
+        .transpose()
+        .context("Failed to load config")?
         .unwrap_or_default();
 
     info!(?config, "Loaded configuration");
 
-    let sensor = zyaura::Sensor::new()?;
+    let sensor = zyaura::Sensor::new().context("Failed to connect to sensor")?;
     info!("Connected to sensor");
 
     let stream = sensor.stream();
@@ -40,8 +41,9 @@ async fn main() -> Result<(), CooyoteError> {
     match args.command {
         Some(Commands::Debug) => {
             debug::run(stream).await;
-            Ok(())
         }
-        None => daemon::run(stream, config).await,
+        None => daemon::run(stream, config).await.context("daemon")?,
     }
+
+    Ok(())
 }

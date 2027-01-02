@@ -1,5 +1,5 @@
 use crate::config::{MqttConfig, default_discovery_expire};
-use crate::error::CooyoteError;
+use crate::mqtt::MqttError;
 use crate::mqtt::event_handler::MqttEventHandler;
 use crate::zyaura::Measurement;
 use rumqttc::v5::AsyncClient;
@@ -61,7 +61,7 @@ impl MqttPublisher {
         }
     }
 
-    pub async fn publish_discovery(&self) -> Result<(), CooyoteError> {
+    pub async fn publish_discovery(&self) -> Result<(), MqttError> {
         self.publish_sensor_discovery("co2", "CO2", "carbon_dioxide", "ppm")
             .await?;
         self.publish_sensor_discovery("temperature", "Temperature", "temperature", "°C")
@@ -76,7 +76,7 @@ impl MqttPublisher {
         friendly_name: &str,
         device_class: &str,
         unit: &str,
-    ) -> Result<(), CooyoteError> {
+    ) -> Result<(), MqttError> {
         let discovery_payload = json!({
             "name": friendly_name,
             "unique_id": format!("cooyote_{name}"),
@@ -106,11 +106,11 @@ impl MqttPublisher {
                 self.publish_properties.clone(),
             )
             .await
-            .map_err(|e| CooyoteError::MqttHaDiscovery(Box::new(e)))
+            .map_err(|e| MqttError::HaDiscovery(Box::new(e)))
     }
 
     /// Publishes both readings (co2 + temperature) contained in `measurement`.
-    pub async fn publish_measurements(&self, measurement: Measurement) -> Result<(), CooyoteError> {
+    pub async fn publish_measurements(&self, measurement: Measurement) -> Result<(), MqttError> {
         self.publish_measurement("co2", f64::from(measurement.co2))
             .await?;
         self.publish_measurement("temperature", f64::from(measurement.temperature))
@@ -118,7 +118,7 @@ impl MqttPublisher {
         Ok(())
     }
 
-    async fn publish_measurement(&self, sensor_name: &str, value: f64) -> Result<(), CooyoteError> {
+    async fn publish_measurement(&self, sensor_name: &str, value: f64) -> Result<(), MqttError> {
         let state_topic = format!("{}/{sensor_name}/state", self.topic_prefix);
 
         self.client
@@ -130,10 +130,10 @@ impl MqttPublisher {
                 self.publish_properties.clone(),
             )
             .await
-            .map_err(|e| CooyoteError::MqttSensorPublish(Box::new(e)))
+            .map_err(|e| MqttError::SensorPublish(Box::new(e)))
     }
 
-    async fn publish_online(&self) -> Result<(), CooyoteError> {
+    async fn publish_online(&self) -> Result<(), MqttError> {
         self.client
             .publish_with_properties(
                 &self.availability_topic,
@@ -143,6 +143,6 @@ impl MqttPublisher {
                 self.publish_properties.clone(),
             )
             .await
-            .map_err(|e| CooyoteError::MqttOnlinePublish(Box::new(e)))
+            .map_err(|e| MqttError::OnlinePublish(Box::new(e)))
     }
 }

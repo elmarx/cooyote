@@ -1,12 +1,14 @@
+mod error;
 mod event_handler;
 mod eventloop;
 mod init_connection;
 mod publisher;
 
 use crate::config::MqttConfig;
-use crate::error::CooyoteError;
 use crate::zyaura::Measurement;
 use publisher::MqttPublisher;
+
+pub use error::Error as MqttError;
 use std::time::Duration;
 use tokio::sync::watch;
 use tokio_stream::StreamExt;
@@ -16,7 +18,7 @@ use tracing::{error, info};
 /// Connects to the configured MQTT broker and continuously publishes new sensor
 /// readings (plus Home Assistant discovery/availability) for as long as `rx`
 /// keeps producing values.
-pub async fn run(config: MqttConfig, rx: watch::Receiver<Measurement>) -> Result<(), CooyoteError> {
+pub async fn run(config: MqttConfig, rx: watch::Receiver<Measurement>) -> Result<(), MqttError> {
     info!(host = %config.host, port = config.port, "connecting to MQTT broker");
 
     // we publish discovery messages with expiry, so we have to republish periodically
