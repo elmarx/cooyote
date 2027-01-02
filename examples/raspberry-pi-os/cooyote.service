@@ -1,6 +1,8 @@
 [Unit]
-Description=Cooyote Web Server
-After=network-online.target
+Description=Cooyote USB CO2 Monitor Exporter
+# Started by udev (SYSTEMD_WANTS, see 60-cooyote.rules) on plug-in, stopped on removal.
+BindsTo=dev-cooyote.device
+After=dev-cooyote.device network-online.target
 Wants=network-online.target
 
 [Service]
@@ -11,15 +13,29 @@ ExecStart=/usr/local/bin/cooyote
 Restart=on-failure
 RestartSec=5
 DynamicUser=yes
+# group of the device node, see 60-cooyote.rules
 SupplementaryGroups=plugdev
 MemoryMax=32M
+
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+UMask=0077
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
 
 # Environment=COOYOTE_CONFIG=/etc/cooyote/config.toml
 
 # Environment=MQTT_HOST=mqtt.example.com
 # Environment=MQTT_USERNAME=cooyote
 
-# file with mqtt-password, keep as root:root, 0600 — systemd will pass it with appropriate credentials 
+# file with mqtt-password, keep as root:root, 0600 — systemd will pass it with appropriate credentials
 # LoadCredential=mqtt_password:/etc/cooyote/mqtt_password
 # Environment=MQTT_PASSWORD_FILE=%d/mqtt_password
 
@@ -31,6 +47,3 @@ MemoryMax=32M
 #   MQTT_HOST=mqtt.example.com
 #   MQTT_PASSWORD_FILE=/etc/cooyote/mqtt_password
 #   COOYOTE_CONFIG=/etc/cooyote/config.toml
-
-[Install]
-WantedBy=multi-user.target
