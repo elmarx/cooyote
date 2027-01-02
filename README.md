@@ -99,7 +99,7 @@ started when the device is plugged in and stopped when it is removed. Passwords 
 loaded using systemd credentials; provision the password file separately and use
 a quoted runtime path to keep it out of the Nix store.
 
-See [example-nixos-config.nix](example-nixos-config.nix) for a complete flake
+See [examples/nixos/flake-sample.nix](examples/nixos/flake-sample.nix) for a complete flake
 structure.
 
 ### Fedora IoT

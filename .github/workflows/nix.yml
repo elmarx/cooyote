@@ -25,7 +25,7 @@ jobs:
           restore-prefixes-first-match: nix-${{ runner.os }}-
 
       - name: Check formatting (nixfmt)
-        run: nix run nixpkgs#nixfmt -- --check flake.nix nixos-module.nix example-nixos-config.nix tests/nixos-module.nix
+        run: nix run nixpkgs#nixfmt -- --check flake.nix nixos-module.nix examples/nixos/flake-sample.nix tests/nixos-module.nix
       - name: Lint (statix)
         run: nix run nixpkgs#statix -- check .
       - name: Check for dead code (deadnix)
